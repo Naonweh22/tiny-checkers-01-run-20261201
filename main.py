@@ -14,7 +14,7 @@ P=[];Q=[]
 for z in range(32):
  i=R[z];c=F[z]
  P.append(V[i]+(3 if 2<=i<=5 and 2<=c<=5 else 0)-(c in(0,7))+((0,0,8,0,4,0,8,0)[c]if i==0 else 0));Q.append(3*(min(c,7-c)+min(i,7-i))-6)
-U=20000
+T={}
 class Z(Exception):pass
 def w(z,q):return q>=28 if z==0 else q<4
 def j(a,s,k,f,l,o,t,p,m,z):
@@ -55,12 +55,12 @@ def e(b,W,k,z):
  a=0;p=0;n=0;m=b
  while m:
   l=m&-m;s=l.bit_length()-1;m^=l;n+=1
-  if k>>s&1:a+=130;p+=Q[s]
+  if k>>s&1:a+=200;p+=Q[s]
   else:a+=100;p+=P[s]
  m=W
  while m:
   l=m&-m;s=l.bit_length()-1;m^=l;n+=1
-  if k>>s&1:a-=130;p-=Q[31-s]
+  if k>>s&1:a-=200;p-=Q[31-s]
   else:a-=100;p-=P[31-s]
  q=a+p+int(a*(24-n)/96)
  return q if z==0 else -q
@@ -69,7 +69,7 @@ def o(m,b,W,k,z,t):
  def K(f):
   d=f>>11;v=0
   while d:
-   l=d&-d;s=l.bit_length()-1;d^=l;v+=130 if h>>s&1 else 100
+   l=d&-d;s=l.bit_length()-1;d^=l;v+=200 if h>>s&1 else 100
   if f==t:v+=10000
   if f>>10&1:v+=30
   return -v
@@ -129,7 +129,8 @@ def C(g):
  p=[x(t,b,W,k,z)for t in L]
  M={m:t for m,t in zip(p,L)}
  o(p,b,W,k,z,0)
- f=p[0];T={};n=0;U=12000+(24-(b|W).bit_count())*600
+ f=p[0];n=0;U=16800+(24-(b|W).bit_count())*840
+ if len(T)>2e5:T={}
  for d in range(1,13):
   try:
    X=-100000;a=-100000;F=f
